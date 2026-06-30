@@ -1,0 +1,87 @@
+// Tetra Digital Services — Prisma schema (Supabase / PostgreSQL).
+// DATABASE_URL  -> pooled (pgBouncer) connection used at runtime.
+// DIRECT_URL    -> direct connection used for migrations / db push.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  // Lucide icon name, e.g. "Tv", "Music", "Sparkles".
+  icon      String    @default("Sparkles")
+  // Tailwind/CSS gradient applied to the 3D ring face.
+  accent    String    @default("from-brand-400 to-violetx-500")
+  order     Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([slug])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String   @default("")
+  // Stored in the smallest currency unit (paise) to keep money math integer-safe.
+  pricePaise  Int
+  // Optional strike-through price for "you save" badges.
+  mrpPaise    Int?
+  currency    String   @default("INR")
+  // Subscription tier label, e.g. "1 Month", "1 Year", "Lifetime".
+  duration    String   @default("1 Month")
+  imageUrl    String   @default("")
+  badge       String?
+  featured    Boolean  @default(false)
+  active      Boolean  @default(true)
+  stock       Int      @default(999)
+
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([slug])
+  @@index([featured])
+}
+
+// Powers the live "recent delivery proofs" ticker on the storefront.
+model DeliveryProof {
+  id          String   @id @default(cuid())
+  productName String
+  buyerName   String
+  city        String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Lightweight order record written when a WhatsApp checkout is initiated.
+model Order {
+  id            String   @id @default(cuid())
+  reference     String   @unique
+  customerName  String   @default("")
+  totalPaise    Int
+  currency      String   @default("INR")
+  // Denormalized cart snapshot at checkout time.
+  itemsJson     Json
+  whatsappUrl   String   @db.Text
+  status        String   @default("INITIATED") // INITIATED | PAID | DELIVERED | CANCELLED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([reference])
+  @@index([status])
+}
