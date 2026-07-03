@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="256" height="256" role="img" aria-label="Tetra logo">
+  <defs>
+    <linearGradient id="tetra-grad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="tetra-lit" x1="15" y1="23" x2="33" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a5f3fc" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 6 L15 23 L33 23 Z" fill="url(#tetra-grad)"/>
+  <path d="M6 40 L15 23 L24 40 Z" fill="url(#tetra-grad)" opacity="0.9"/>
+  <path d="M42 40 L33 23 L24 40 Z" fill="url(#tetra-grad)" opacity="0.9"/>
+  <path d="M15 23 L33 23 L24 40 Z" fill="url(#tetra-lit)"/>
+</svg>

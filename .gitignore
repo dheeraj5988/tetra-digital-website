@@ -39,6 +39,9 @@ yarn-error.log*
 # scraper output
 /scripts/competitor_prices.json
 
+# ad generator temp html (keep the .png creatives)
+/marketing/_*.html
+
 # editor
 .vscode/*
 !.vscode/extensions.json

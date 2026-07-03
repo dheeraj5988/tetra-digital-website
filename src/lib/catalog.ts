@@ -28,7 +28,8 @@ export const products: SeedProduct[] = [
   // --- OTT & Streaming ---
   { id: "p-netflix-4k", name: "Netflix Premium 4K", slug: "netflix-premium-4k", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Ultra HD 4K, 4 screens. Private profile delivered instantly.", pricePaise: 19900, mrpPaise: 64900, duration: "1 Month", imageUrl: "", badge: "Bestseller", featured: true },
   { id: "p-prime", name: "Amazon Prime Video", slug: "amazon-prime-video", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Full HD streaming + Prime perks for a year.", pricePaise: 29900, mrpPaise: 149900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
-  { id: "p-hotstar", name: "Disney+ Hotstar Super", slug: "disney-hotstar-super", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Sports, movies & series in Full HD on 2 devices.", pricePaise: 24900, mrpPaise: 89900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+  { id: "p-jiohotstar", name: "JioHotstar Super", slug: "jiohotstar-super", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Sports, movies & series in Full HD on 2 devices.", pricePaise: 24900, mrpPaise: 89900, duration: "1 Year", imageUrl: "", badge: null, featured: true },
+  { id: "p-zee5", name: "ZEE5 Premium", slug: "zee5-premium", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Movies, originals & live TV in Full HD. Ad-free.", pricePaise: 19900, mrpPaise: 69900, duration: "1 Year", imageUrl: "", badge: null, featured: true },
 
   // --- Music ---
   { id: "p-spotify", name: "Spotify Premium", slug: "spotify-premium", categoryId: "cat-music", categorySlug: "music", description: "Ad-free, offline, high-quality audio. Individual plan.", pricePaise: 14900, mrpPaise: 71900, duration: "3 Months", imageUrl: "", badge: "Popular", featured: true },

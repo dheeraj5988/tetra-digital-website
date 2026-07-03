@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Boxes } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CartButton } from "./CartButton";
+import { LogoLockup } from "./Logo";
 
 const links = [
   { href: "#catalog", label: "Catalog" },
@@ -15,6 +17,8 @@ const links = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -26,17 +30,14 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-40 w-full transition-colors",
-        scrolled ? "border-b border-white/10 bg-background/70 backdrop-blur-xl" : "bg-transparent"
+        scrolled || menuOpen
+          ? "border-b border-white/10 bg-background/80 backdrop-blur-xl"
+          : "bg-transparent"
       )}
     >
       <nav className="container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-400 to-violetx-500 text-primary-foreground shadow-glow">
-            <Boxes className="h-5 w-5" />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            Tetra<span className="text-gradient">Digital</span>
-          </span>
+        <Link href="/" aria-label="Tetra Digital — home" onClick={() => setMenuOpen(false)}>
+          <LogoLockup />
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
@@ -59,8 +60,50 @@ export function Navbar() {
             Admin
           </a>
           <CartButton />
+          {/* Mobile menu toggle */}
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.04] transition-colors hover:bg-white/[0.09] md:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile dropdown */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/10 md:hidden"
+          >
+            <div className="container flex flex-col gap-1 py-3">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm text-foreground/80 transition-colors hover:bg-white/5"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="/admin"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm text-foreground/60 transition-colors hover:bg-white/5"
+              >
+                Admin
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

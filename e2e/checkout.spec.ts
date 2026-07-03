@@ -8,6 +8,18 @@ import { test, expect } from "@playwright/test";
  * generated URL, and assert its structure + decoded payload.
  */
 test.describe("WhatsApp checkout flow", () => {
+  // Suppress the first-visit QuickStart popup for every test so it can never
+  // overlay the storefront and intercept clicks.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("tetra-quickstart-v1", String(Date.now()));
+      } catch {
+        /* ignore */
+      }
+    });
+  });
+
   test("add to cart, open drawer, and generate a correct wa.me URL", async ({ page }) => {
     await page.goto("/");
 

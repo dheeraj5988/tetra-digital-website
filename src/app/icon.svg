@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Tetra">
+  <defs>
+    <linearGradient id="g" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="l" x1="15" y1="23" x2="33" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a5f3fc" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="#06070f"/>
+  <g transform="translate(4 4) scale(0.833)">
+    <path d="M24 6 L15 23 L33 23 Z" fill="url(#g)"/>
+    <path d="M6 40 L15 23 L24 40 Z" fill="url(#g)" opacity="0.9"/>
+    <path d="M42 40 L33 23 L24 40 Z" fill="url(#g)" opacity="0.9"/>
+    <path d="M15 23 L33 23 L24 40 Z" fill="url(#l)"/>
+  </g>
+</svg>

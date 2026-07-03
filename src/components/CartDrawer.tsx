@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
+import { BrandLogo } from "./BrandLogo";
 
 export function CartDrawer() {
   const { lines, isOpen, closeCart, increment, decrement, removeItem, clear } = useCart();
@@ -95,9 +96,7 @@ export function CartDrawer() {
                       key={line.productId}
                       className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
                     >
-                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-400/30 to-violetx-500/30 text-sm font-bold text-white">
-                        {line.name.slice(0, 1)}
-                      </div>
+                      <BrandLogo slug={line.slug} name={line.name} size="md" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">{line.name}</p>
                         <p className="text-xs text-muted-foreground">{line.duration}</p>
