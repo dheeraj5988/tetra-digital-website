@@ -1,4 +1,5 @@
-import { Boxes, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { LogoTile } from "./Logo";
 
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919772880079";
 
@@ -8,9 +9,7 @@ export function Footer() {
       <div className="container grid gap-10 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-400 to-violetx-500 text-primary-foreground">
-              <Boxes className="h-5 w-5" />
-            </span>
+            <LogoTile className="h-9 w-9" />
             <span className="font-display text-lg font-bold">Tetra Digital Services</span>
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">

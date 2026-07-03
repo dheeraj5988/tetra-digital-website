@@ -48,6 +48,9 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
+    /* clip (not hidden) avoids a stray horizontal scrollbar from 3D/particle
+       transforms without breaking the sticky navbar. */
+    overflow-x: clip;
   }
   ::selection {
     @apply bg-brand-400/30 text-white;

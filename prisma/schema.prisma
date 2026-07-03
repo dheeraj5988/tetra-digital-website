@@ -85,3 +85,23 @@ model Order {
   @@index([reference])
   @@index([status])
 }
+
+// Captured from the QuickStart popup BEFORE the WhatsApp handoff, so the team
+// can follow up with users who add to cart / pick a plan but never message.
+model Lead {
+  id            String   @id @default(cuid())
+  phone         String
+  // What the user expressed interest in (product name or category label).
+  interest      String
+  // "PRODUCT" | "CATEGORY" — how the interest was picked in the popup.
+  interestType  String   @default("PRODUCT")
+  productSlug   String?
+  source        String   @default("quickstart-popup")
+  status        String   @default("NEW") // NEW | CONTACTED | CONVERTED | DROPPED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([phone])
+  @@index([status])
+  @@index([createdAt])
+}

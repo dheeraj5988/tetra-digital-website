@@ -6,6 +6,7 @@ import { useCart } from "@/store/cart";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "./BrandLogo";
 import { formatPaise, discountPercent } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 
@@ -33,9 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 
       <div className="mb-4 flex items-start justify-between">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-400/25 to-violetx-500/25 text-lg font-bold text-white">
-          {product.name.slice(0, 1)}
-        </div>
+        <BrandLogo slug={product.slug} name={product.name} size="lg" />
         <div className="flex flex-col items-end gap-1.5">
           {product.badge && <Badge variant="accent">{product.badge}</Badge>}
           {off > 0 && <Badge variant="success">{off}% OFF</Badge>}

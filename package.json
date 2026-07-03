@@ -14,6 +14,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "scrape": "tsx scripts/scrape-competitors.ts",
+    "ad": "tsx scripts/generate-ad.ts",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },
@@ -47,6 +48,7 @@
     "eslint-config-next": "14.2.35",
     "postcss": "^8.4.49",
     "prisma": "^5.22.0",
+    "simple-icons": "^13.21.0",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"

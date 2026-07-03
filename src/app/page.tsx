@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { DeliveryToast } from "@/components/DeliveryTicker";
 import { ProofWall } from "@/components/ProofWall";
+import { QuickStart } from "@/components/QuickStart";
 import { getCategories, getProducts, getDeliveryProofs } from "@/lib/queries";
 
 // Storefront reads live data but tolerates a missing DB (seed fallback).
@@ -32,6 +33,7 @@ export default async function HomePage() {
       {/* Global client overlays */}
       <CartDrawer />
       <DeliveryToast proofs={proofs} />
+      <QuickStart products={products} categories={categories} />
     </>
   );
 }

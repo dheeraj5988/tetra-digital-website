@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, Boxes, Package, Tag, Trash2, Plus } from "lucide-react";
+import { AlertTriangle, Boxes, Package, Tag, Trash2, Plus, Users, MessageCircle } from "lucide-react";
 import {
   createCategory,
   createProduct,
@@ -38,15 +38,23 @@ interface AdminCategory {
   icon: string;
   productCount: number;
 }
+interface AdminLead {
+  id: string;
+  phone: string;
+  interest: string;
+  status: string;
+  createdAt: string;
+}
 
 async function loadAdminData(): Promise<{
   dbReady: boolean;
   categories: AdminCategory[];
   products: AdminProduct[];
+  leads: AdminLead[];
 }> {
   if (process.env.DATABASE_URL) {
     try {
-      const [cats, prods] = await Promise.all([
+      const [cats, prods, leadRows] = await Promise.all([
         prisma.category.findMany({
           orderBy: { order: "asc" },
           include: { _count: { select: { products: true } } },
@@ -55,9 +63,17 @@ async function loadAdminData(): Promise<{
           orderBy: { createdAt: "desc" },
           include: { category: { select: { name: true } } },
         }),
+        prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 50 }),
       ]);
       return {
         dbReady: true,
+        leads: leadRows.map((l) => ({
+          id: l.id,
+          phone: l.phone,
+          interest: l.interest,
+          status: l.status,
+          createdAt: l.createdAt.toISOString(),
+        })),
         categories: cats.map((c) => ({
           id: c.id,
           name: c.name,
@@ -87,6 +103,7 @@ async function loadAdminData(): Promise<{
   // DB-less preview using the seed catalog (read-only — mutations will error).
   return {
     dbReady: false,
+    leads: [],
     categories: seedCategories.map((c) => ({
       id: c.id,
       name: c.name,
@@ -111,7 +128,8 @@ async function loadAdminData(): Promise<{
 }
 
 export default async function AdminDashboard() {
-  const { dbReady, categories, products } = await loadAdminData();
+  const { dbReady, categories, products, leads } = await loadAdminData();
+  const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919772880079";
 
   return (
     <div className="space-y-8">
@@ -137,7 +155,7 @@ export default async function AdminDashboard() {
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <StatCard icon={<Package className="h-5 w-5" />} label="Products" value={products.length} />
         <StatCard icon={<Tag className="h-5 w-5" />} label="Categories" value={categories.length} />
         <StatCard
@@ -150,6 +168,7 @@ export default async function AdminDashboard() {
           label="Active"
           value={products.filter((p) => p.active).length}
         />
+        <StatCard icon={<Users className="h-5 w-5" />} label="Leads" value={leads.length} />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-3">
@@ -228,6 +247,53 @@ export default async function AdminDashboard() {
 
         {/* Tables */}
         <div className="space-y-6 lg:col-span-2">
+          {/* Captured leads — follow up with abandoners */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Users className="h-4 w-4" /> Leads ({leads.length})
+              </CardTitle>
+              <p className="text-xs text-muted-foreground">
+                Numbers captured by the QuickStart popup — reach out to close the sale.
+              </p>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {leads.length === 0 ? (
+                <p className="py-4 text-center text-sm text-muted-foreground">
+                  No leads yet. They appear here as visitors use the popup.
+                </p>
+              ) : (
+                leads.map((l) => (
+                  <div
+                    key={l.id}
+                    className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium tabular-nums">+91 {l.phone}</span>
+                        <Badge variant={l.status === "NEW" ? "accent" : "outline"}>{l.status}</Badge>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        wants {l.interest} · {new Date(l.createdAt).toLocaleString("en-IN")}
+                      </p>
+                    </div>
+                    <Button asChild variant="whatsapp" size="sm">
+                      <a
+                        href={`https://wa.me/91${l.phone}?text=${encodeURIComponent(
+                          `Hi! Thanks for your interest in ${l.interest} at Tetra Digital Services. Here are the details:`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="h-4 w-4" /> Chat
+                      </a>
+                    </Button>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Products ({products.length})</CardTitle>
