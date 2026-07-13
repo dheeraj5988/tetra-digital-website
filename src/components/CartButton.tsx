@@ -17,7 +17,7 @@ export function CartButton() {
     <button
       onClick={openCart}
       aria-label="Open cart"
-      className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.04] transition-colors hover:bg-white/[0.09]"
+      className="relative grid h-11 w-11 place-items-center rounded-xl border border-border bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.09]"
     >
       <ShoppingBag className="h-5 w-5" />
       {hydrated && count > 0 && (

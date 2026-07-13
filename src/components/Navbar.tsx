@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CartButton } from "./CartButton";
 import { LogoLockup } from "./Logo";
+import { useTheme } from "./ThemeProvider";
 
 const links = [
   { href: "#catalog", label: "Catalog" },
@@ -18,6 +19,7 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -31,7 +33,7 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full transition-colors",
         scrolled || menuOpen
-          ? "border-b border-white/10 bg-background/80 backdrop-blur-xl"
+          ? "border-b border-border bg-background/80 backdrop-blur-xl"
           : "bg-transparent"
       )}
     >
@@ -45,7 +47,7 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-white/5 hover:text-foreground"
+              className="rounded-lg px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               {l.label}
             </a>
@@ -59,13 +61,19 @@ export function Navbar() {
           >
             Admin
           </a>
+          <button
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.09]"
+          >
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
           <CartButton />
-          {/* Mobile menu toggle */}
           <button
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 bg-white/[0.04] transition-colors hover:bg-white/[0.09] md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.09] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -80,7 +88,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/10 md:hidden"
+            className="overflow-hidden border-t border-border md:hidden"
           >
             <div className="container flex flex-col gap-1 py-3">
               {links.map((l) => (
@@ -88,7 +96,7 @@ export function Navbar() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm text-foreground/80 transition-colors hover:bg-white/5"
+                  className="rounded-lg px-3 py-2.5 text-sm text-foreground/80 transition-colors hover:bg-foreground/5"
                 >
                   {l.label}
                 </a>
@@ -96,7 +104,7 @@ export function Navbar() {
               <a
                 href="/admin"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-foreground/60 transition-colors hover:bg-white/5"
+                className="rounded-lg px-3 py-2.5 text-sm text-foreground/60 transition-colors hover:bg-foreground/5"
               >
                 Admin
               </a>

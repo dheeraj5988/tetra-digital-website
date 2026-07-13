@@ -148,8 +148,8 @@ export function CategoryCarousel3D({
                 className={cn(
                   "absolute left-1/2 top-1/2 flex h-44 w-36 flex-col items-center justify-center gap-3 rounded-3xl border p-4 text-center backdrop-blur-xl transition-colors",
                   isActive
-                    ? "border-brand-400/60 bg-white/[0.07] shadow-glow"
-                    : "border-white/10 bg-white/[0.03]"
+                    ? "border-brand-400/60 bg-foreground/[0.07] shadow-glow"
+                    : "border-border bg-foreground/[0.03]"
                 )}
                 style={{
                   // Center on the ring origin, then place around the cylinder.
@@ -188,7 +188,7 @@ export function CategoryCarousel3D({
           type="button"
           aria-label="Previous category"
           onClick={() => settleTo(active - 1)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/[0.09]"
+          className="grid h-10 w-10 place-items-center rounded-full border border-border bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.09]"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -201,7 +201,7 @@ export function CategoryCarousel3D({
               onClick={() => settleTo(i)}
               className={cn(
                 "h-2 rounded-full transition-all",
-                i === active ? "w-6 bg-brand-400" : "w-2 bg-white/20 hover:bg-white/40"
+                i === active ? "w-6 bg-brand-400" : "w-2 bg-foreground/20 hover:bg-foreground/40"
               )}
             />
           ))}
@@ -211,7 +211,7 @@ export function CategoryCarousel3D({
           type="button"
           aria-label="Next category"
           onClick={() => settleTo(active + 1)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors hover:bg-white/[0.09]"
+          className="grid h-10 w-10 place-items-center rounded-full border border-border bg-foreground/[0.04] transition-colors hover:bg-foreground/[0.09]"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

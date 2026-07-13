@@ -11,10 +11,10 @@ const buttonVariants = cva(
         default:
           "bg-gradient-to-r from-brand-400 to-violetx-500 text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-white/10",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border",
         outline:
-          "border border-white/15 bg-white/[0.03] text-foreground hover:bg-white/[0.07]",
-        ghost: "text-foreground/80 hover:bg-white/[0.07] hover:text-foreground",
+          "border border-border bg-foreground/[0.03] text-foreground hover:bg-foreground/[0.07]",
+        ghost: "text-foreground/80 hover:bg-foreground/[0.07] hover:text-foreground",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         link: "text-brand-300 underline-offset-4 hover:underline",

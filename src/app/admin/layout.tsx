@@ -9,7 +9,7 @@ export const metadata = { title: "Admin Dashboard" };
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="container flex h-16 items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2.5">
             <LogoTile className="h-9 w-9" />

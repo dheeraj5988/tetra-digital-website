@@ -202,7 +202,7 @@ export default async function AdminDashboard() {
                     id="categoryId"
                     name="categoryId"
                     required
-                    className="h-11 w-full rounded-xl border border-white/12 bg-white/[0.03] px-3 text-sm"
+                    className="h-11 w-full rounded-xl border border-border bg-foreground/[0.03] px-3 text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id} className="bg-background">
@@ -266,7 +266,7 @@ export default async function AdminDashboard() {
                 leads.map((l) => (
                   <div
                     key={l.id}
-                    className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3"
+                    className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-foreground/[0.02] p-3"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
@@ -302,7 +302,7 @@ export default async function AdminDashboard() {
               {products.map((p) => (
                 <div
                   key={p.id}
-                  className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3"
+                  className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-foreground/[0.02] p-3"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export default async function AdminDashboard() {
               {categories.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] p-3"
+                  className="flex items-center justify-between rounded-xl border border-border bg-foreground/[0.02] p-3"
                 >
                   <div>
                     <p className="font-medium">{c.name}</p>

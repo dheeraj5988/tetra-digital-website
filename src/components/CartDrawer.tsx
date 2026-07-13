@@ -29,7 +29,6 @@ export function CartDrawer() {
       note: note.trim() || undefined,
     });
 
-    // Best-effort: record the order server-side. Never blocks checkout.
     void fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -43,7 +42,6 @@ export function CartDrawer() {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <motion.div
             className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -53,9 +51,8 @@ export function CartDrawer() {
             aria-hidden="true"
           />
 
-          {/* Panel */}
           <motion.aside
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-card/95 backdrop-blur-2xl"
+            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-border bg-card/95 backdrop-blur-2xl"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -64,24 +61,23 @@ export function CartDrawer() {
             aria-modal="true"
             aria-label="Your cart"
           >
-            <header className="flex items-center justify-between border-b border-white/10 p-5">
+            <header className="flex items-center justify-between border-b border-border p-5">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-brand-300" />
                 <h2 className="font-display text-lg font-semibold">Your Cart</h2>
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-muted-foreground">
+                <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-xs text-muted-foreground">
                   {totals.itemCount}
                 </span>
               </div>
               <button
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+                className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="h-5 w-5" />
               </button>
             </header>
 
-            {/* Items */}
             <div className="flex-1 overflow-y-auto p-5">
               {lines.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-muted-foreground">
@@ -94,7 +90,7 @@ export function CartDrawer() {
                   {lines.map((line) => (
                     <li
                       key={line.productId}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+                      className="flex items-center gap-3 rounded-2xl border border-border bg-foreground/[0.03] p-3"
                     >
                       <BrandLogo slug={line.slug} name={line.name} size="md" />
                       <div className="min-w-0 flex-1">
@@ -112,11 +108,11 @@ export function CartDrawer() {
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
-                        <div className="flex items-center gap-1 rounded-lg border border-white/10">
+                        <div className="flex items-center gap-1 rounded-lg border border-border">
                           <button
                             onClick={() => decrement(line.productId)}
                             aria-label="Decrease quantity"
-                            className="grid h-7 w-7 place-items-center rounded-l-lg hover:bg-white/10"
+                            className="grid h-7 w-7 place-items-center rounded-l-lg hover:bg-foreground/10"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -126,7 +122,7 @@ export function CartDrawer() {
                           <button
                             onClick={() => increment(line.productId)}
                             aria-label="Increase quantity"
-                            className="grid h-7 w-7 place-items-center rounded-r-lg hover:bg-white/10"
+                            className="grid h-7 w-7 place-items-center rounded-r-lg hover:bg-foreground/10"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -138,9 +134,8 @@ export function CartDrawer() {
               )}
             </div>
 
-            {/* Checkout */}
             {lines.length > 0 && (
-              <div className="space-y-4 border-t border-white/10 p-5">
+              <div className="space-y-4 border-t border-border p-5">
                 <div className="grid grid-cols-1 gap-3">
                   <div className="space-y-1.5">
                     <Label htmlFor="cart-name">Your name (optional)</Label>
