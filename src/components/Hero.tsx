@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Zap, Star } from "lucide-react";
-import { ParticleBackground } from "./ParticleBackground";
+import { ConcentricRings } from "./ConcentricRings";
 import { Button } from "@/components/ui/button";
 import type { DeliveryProof } from "@/lib/types";
 import { DeliveryTicker } from "./DeliveryTicker";
@@ -10,11 +10,11 @@ import { DeliveryTicker } from "./DeliveryTicker";
 export function Hero({ proofs }: { proofs: DeliveryProof[] }) {
   return (
     <section className="relative overflow-hidden">
-      {/* Particle canvas + aurora gradient */}
+      {/* Orbiting brand rings + aurora gradient */}
       <div className="absolute inset-0 -z-10">
-        <ParticleBackground className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-aurora" />
         <div className="absolute inset-0 bg-grid [background-size:42px_42px] opacity-40" />
+        <ConcentricRings />
       </div>
 
       <div className="container flex flex-col items-center pt-20 pb-12 text-center sm:pt-28">
