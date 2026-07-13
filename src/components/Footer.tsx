@@ -5,7 +5,7 @@ const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919772880079";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-background/60">
+    <footer className="border-t border-border bg-background/60">
       <div className="container grid gap-10 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
@@ -44,7 +44,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-6">
+      <div className="border-t border-border py-6">
         <p className="container text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} Tetra Digital Services. All subscriptions are
           provided for personal use. Prices shown are illustrative.

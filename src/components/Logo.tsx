@@ -35,7 +35,7 @@ export function LogoTile({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "grid place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-violetx-500/25 ring-1 ring-white/10",
+        "grid place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-violetx-500/25 ring-1 ring-foreground/10",
         className
       )}
     >

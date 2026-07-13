@@ -62,6 +62,34 @@ export const products: SeedProduct[] = [
   // --- Learning ---
   { id: "p-coursera", name: "Coursera Plus", slug: "coursera-plus", categoryId: "cat-learning", categorySlug: "learning", description: "7,000+ courses & certificates from top universities.", pricePaise: 199900, mrpPaise: 3999900, duration: "1 Year", imageUrl: "", badge: "Certificates", featured: false },
   { id: "p-linkedin", name: "LinkedIn Learning", slug: "linkedin-learning", categoryId: "cat-learning", categorySlug: "learning", description: "Expert-led courses + LinkedIn Premium Career.", pricePaise: 149900, mrpPaise: 2000000, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+
+  // --- OTT & Streaming (additional) ---
+  { id: "p-sonyliv", name: "SonyLIV Premium", slug: "sonyliv-premium", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Live sports, originals & Hollywood titles in Full HD.", pricePaise: 14900, mrpPaise: 69900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+  { id: "p-crunchyroll", name: "Crunchyroll Premium", slug: "crunchyroll-premium", categoryId: "cat-ott", categorySlug: "ott-streaming", description: "Ad-free anime streaming with simulcasts from Japan.", pricePaise: 9900, mrpPaise: 29900, duration: "3 Months", imageUrl: "", badge: null, featured: false },
+
+  // --- Music (additional) ---
+  { id: "p-jiosaavn", name: "JioSaavn Pro", slug: "jiosaavn-pro", categoryId: "cat-music", categorySlug: "music", description: "Ad-free Bollywood, Indie & international music. Offline mode.", pricePaise: 9900, mrpPaise: 39900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+
+  // --- AI Tools (additional) ---
+  { id: "p-midjourney", name: "Midjourney Standard", slug: "midjourney-standard", categoryId: "cat-ai", categorySlug: "ai-tools", description: "15 hr fast GPU time for stunning AI image generation.", pricePaise: 199900, mrpPaise: 249900, duration: "1 Month", imageUrl: "", badge: null, featured: false },
+  { id: "p-copilot", name: "GitHub Copilot", slug: "github-copilot", categoryId: "cat-ai", categorySlug: "ai-tools", description: "AI pair-programmer for VS Code, JetBrains & Neovim.", pricePaise: 79900, mrpPaise: 159900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+
+  // --- Productivity (additional) ---
+  { id: "p-zoom", name: "Zoom Workplace", slug: "zoom-workplace", categoryId: "cat-productivity", categorySlug: "productivity", description: "300-participant meetings, cloud recording & AI companion.", pricePaise: 89900, mrpPaise: 149900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+  { id: "p-slack", name: "Slack Pro", slug: "slack-pro", categoryId: "cat-productivity", categorySlug: "productivity", description: "Unlimited message history, app integrations & huddles.", pricePaise: 49900, mrpPaise: 99900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+
+  // --- Gaming (additional) ---
+  { id: "p-psplus", name: "PlayStation Plus Essential", slug: "playstation-plus", categoryId: "cat-gaming", categorySlug: "gaming", description: "Online multiplayer, monthly free games & exclusive discounts.", pricePaise: 29900, mrpPaise: 49900, duration: "3 Months", imageUrl: "", badge: null, featured: false },
+
+  // --- VPN & Security (additional) ---
+  { id: "p-surfshark", name: "Surfshark VPN", slug: "surfshark-vpn", categoryId: "cat-vpn", categorySlug: "vpn-security", description: "Unlimited devices, CleanWeb ad-blocker & split tunneling.", pricePaise: 59900, mrpPaise: 1199900, duration: "2 Years", imageUrl: "", badge: null, featured: false },
+
+  // --- Learning (additional) ---
+  { id: "p-udemy", name: "Udemy Business", slug: "udemy-business", categoryId: "cat-learning", categorySlug: "learning", description: "6,000+ curated courses for teams — tech, business & design.", pricePaise: 99900, mrpPaise: 2999900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+  { id: "p-skillshare", name: "Skillshare Premium", slug: "skillshare-premium", categoryId: "cat-learning", categorySlug: "learning", description: "Unlimited classes in design, illustration, photo & video.", pricePaise: 49900, mrpPaise: 1319900, duration: "1 Year", imageUrl: "", badge: null, featured: false },
+
+  // --- Design & Creative (additional) ---
+  { id: "p-procreate", name: "Procreate Dreams", slug: "procreate-dreams", categoryId: "cat-design", categorySlug: "design-creative", description: "Professional 2D animation studio for iPad.", pricePaise: 49900, mrpPaise: 99900, duration: "Lifetime", imageUrl: "", badge: null, featured: false },
 ];
 
 // Names used to synthesize the live delivery ticker when the DB is empty.

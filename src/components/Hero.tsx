@@ -22,7 +22,7 @@ export function Hero({ proofs }: { proofs: DeliveryProof[] }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs text-foreground/80"
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.04] px-4 py-1.5 text-xs text-foreground/80"
         >
           <Star className="h-3.5 w-3.5 text-amber-400" />
           Trusted by 25,000+ happy customers
@@ -73,7 +73,7 @@ export function Hero({ proofs }: { proofs: DeliveryProof[] }) {
       </div>
 
       {/* Live ticker pinned under the hero */}
-      <div className="border-y border-white/10 bg-background/40 backdrop-blur-sm">
+      <div className="border-y border-border bg-background/40 backdrop-blur-sm">
         <div className="container py-2">
           <DeliveryTicker proofs={proofs} />
         </div>

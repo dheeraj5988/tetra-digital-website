@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4 }}
       whileHover={{ y: -4 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-card p-5 transition-shadow hover:shadow-glow-violet"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-glow-violet"
     >
       {/* gradient sheen */}
       <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />

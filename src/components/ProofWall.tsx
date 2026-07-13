@@ -36,7 +36,7 @@ export function ProofWall({ proofs }: { proofs: DeliveryProof[] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: i * 0.04 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+            className="rounded-2xl border border-border bg-foreground/[0.03] p-4"
           >
             <div className="flex items-center gap-2 text-emerald-400">
               <BadgeCheck className="h-4 w-4" />

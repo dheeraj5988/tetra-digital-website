@@ -183,15 +183,15 @@ export function QuickStart({
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-card/95 backdrop-blur-2xl sm:max-w-lg sm:rounded-3xl"
+            className="relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-border bg-card/95 backdrop-blur-2xl sm:max-w-lg sm:rounded-3xl"
           >
             {/* header */}
-            <div className="relative shrink-0 overflow-hidden border-b border-white/10 p-5 pb-4">
+            <div className="relative shrink-0 overflow-hidden border-b border-border p-5 pb-4">
               <div className="absolute inset-0 -z-10 bg-aurora opacity-70" />
               <button
                 onClick={close}
                 aria-label="Close"
-                className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
+                className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -296,7 +296,7 @@ export function QuickStart({
                       <button
                         key={p.id}
                         onClick={() => pickProduct(p)}
-                        className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-brand-400/50 hover:bg-white/[0.06]"
+                        className="flex w-full items-center gap-3 rounded-2xl border border-border bg-foreground/[0.03] p-3 text-left transition-colors hover:border-brand-400/50 hover:bg-foreground/[0.06]"
                       >
                         <BrandLogo slug={p.slug} name={p.name} size="sm" />
                         <div className="min-w-0 flex-1">
@@ -322,7 +322,7 @@ export function QuickStart({
                     onSubmit={submit}
                     className="space-y-4"
                   >
-                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                    <div className="flex items-center gap-3 rounded-2xl border border-border bg-foreground/[0.03] p-3">
                       {selection.product ? (
                         <BrandLogo slug={selection.product.slug} name={selection.product.name} size="md" />
                       ) : (
@@ -344,7 +344,7 @@ export function QuickStart({
                       <label htmlFor="qs-phone" className="text-sm font-medium text-foreground/90">
                         Your WhatsApp number
                       </label>
-                      <div className="flex items-center rounded-xl border border-white/12 bg-white/[0.03] focus-within:ring-2 focus-within:ring-ring">
+                      <div className="flex items-center rounded-xl border border-border bg-foreground/[0.03] focus-within:ring-2 focus-within:ring-ring">
                         <span className="pl-4 pr-2 text-sm text-muted-foreground">+91</span>
                         <input
                           id="qs-phone"
@@ -416,7 +416,7 @@ export function QuickStart({
 
             {/* footer — "other subscriptions" escape hatch */}
             {step === "grid" && (
-              <div className="shrink-0 border-t border-white/10 p-4">
+              <div className="shrink-0 border-t border-border p-4">
                 <button
                   onClick={scrollToCatalog}
                   className="flex w-full items-center justify-center gap-1.5 text-sm font-medium text-brand-200 transition-colors hover:text-brand-100"
@@ -447,8 +447,8 @@ function TileButton({
       className={cn(
         "flex items-center gap-3 rounded-2xl border p-3 text-left transition-all active:scale-[0.98]",
         accent
-          ? "border-white/10 bg-white/[0.03] hover:border-violetx-500/50 hover:bg-white/[0.06]"
-          : "border-white/10 bg-white/[0.03] hover:border-brand-400/50 hover:bg-white/[0.06]"
+          ? "border-border bg-foreground/[0.03] hover:border-violetx-500/50 hover:bg-foreground/[0.06]"
+          : "border-border bg-foreground/[0.03] hover:border-brand-400/50 hover:bg-foreground/[0.06]"
       )}
     >
       {children}

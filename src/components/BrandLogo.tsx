@@ -7,6 +7,10 @@ const MONOGRAMS: Record<string, { label: string; className: string }> = {
   "zee5-premium": { label: "Z5", className: "from-fuchsia-500 to-purple-700" },
   "microsoft-365-family": { label: "365", className: "from-sky-500 to-blue-700" },
   "xbox-game-pass-ultimate": { label: "Xb", className: "from-green-500 to-emerald-700" },
+  "sonyliv-premium": { label: "SL", className: "from-slate-600 to-slate-900" },
+  "jiosaavn-pro": { label: "JS", className: "from-green-500 to-teal-700" },
+  "midjourney-standard": { label: "MJ", className: "from-slate-100 to-slate-400" },
+  "procreate-dreams": { label: "Pr", className: "from-orange-500 to-amber-700" },
 };
 
 const SIZES = {
@@ -39,7 +43,7 @@ export function BrandLogo({
     return (
       <div
         className={cn(
-          "grid shrink-0 place-items-center bg-white shadow-sm ring-1 ring-black/5",
+          "grid shrink-0 place-items-center bg-background shadow-sm ring-1 ring-foreground/10",
           sizeClass,
           className
         )}

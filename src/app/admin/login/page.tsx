@@ -17,7 +17,7 @@ export default function AdminLoginPage({
 
   return (
     <div className="grid min-h-screen place-items-center bg-aurora px-4">
-      <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-card/80 p-8 backdrop-blur-xl">
+      <div className="w-full max-w-sm rounded-3xl border border-border bg-card/80 p-8 backdrop-blur-xl">
         <div className="mb-6 flex flex-col items-center text-center">
           <LogoTile className="h-12 w-12" />
           <h1 className="mt-4 font-display text-xl font-bold">Tetra Admin</h1>

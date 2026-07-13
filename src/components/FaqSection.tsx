@@ -41,7 +41,7 @@ export function FaqSection() {
           return (
             <div
               key={item.q}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+              className="overflow-hidden rounded-2xl border border-border bg-foreground/[0.03]"
             >
               <button
                 onClick={() => setOpen(isOpen ? null : i)}

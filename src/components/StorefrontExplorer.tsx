@@ -97,19 +97,19 @@ export function StorefrontExplorer({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Netflix, ChatGPT, Canva…"
               aria-label="Search products"
-              className="h-11 w-full rounded-xl border border-white/12 bg-white/[0.03] pl-10 pr-9 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-xl border border-border bg-foreground/[0.03] pl-10 pr-9 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
             />
             {query && (
               <button
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-white/10 hover:text-foreground"
+                className="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
             )}
           </div>
-          <div className="relative flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] pl-3 pr-1 sm:w-56">
+          <div className="relative flex items-center gap-2 rounded-xl border border-border bg-foreground/[0.03] pl-3 pr-1 sm:w-56">
             <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" />
             <select
               value={sort}
@@ -190,8 +190,8 @@ function FilterChip({
       className={cn(
         "snap-start shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
         active
-          ? "border-brand-400/60 bg-brand-400/15 text-brand-100"
-          : "border-white/10 bg-white/[0.03] text-foreground/70 hover:bg-white/[0.07]"
+          ? "border-brand-400/60 bg-brand-400/15 text-brand-700 dark:text-brand-100"
+          : "border-border bg-foreground/[0.03] text-foreground/70 hover:bg-foreground/[0.07]"
       )}
     >
       {label}

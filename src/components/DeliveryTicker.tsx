@@ -31,7 +31,7 @@ export function DeliveryTicker({ proofs }: { proofs: DeliveryProof[] }) {
         {loop.map((p, i) => (
           <div
             key={`${p.id}-${i}`}
-            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-foreground/[0.04] px-4 py-2 text-sm"
           >
             <BadgeCheck className="h-4 w-4 text-emerald-400" />
             <span className="font-medium text-foreground/90">{p.buyerName}</span>
@@ -91,7 +91,7 @@ export function DeliveryToast({ proofs }: { proofs: DeliveryProof[] }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 200, damping: 22 }}
-            className="pointer-events-auto flex max-w-xs items-center gap-3 rounded-2xl border border-white/10 bg-card/90 p-3 pr-4 shadow-glow backdrop-blur-xl"
+            className="pointer-events-auto flex max-w-xs items-center gap-3 rounded-2xl border border-border bg-card/90 p-3 pr-4 shadow-glow backdrop-blur-xl"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15">
               <BadgeCheck className="h-5 w-5 text-emerald-400" />

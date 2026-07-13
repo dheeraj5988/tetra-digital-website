@@ -4,7 +4,38 @@
 
 @layer base {
   :root {
-    /* Tetra ships dark-first; light tokens kept for completeness. */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 187 92% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 258 90% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 187 92% 42%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
     --background: 222 47% 4%;
     --foreground: 210 40% 98%;
 
@@ -32,8 +63,6 @@
     --border: 222 30% 16%;
     --input: 222 30% 16%;
     --ring: 187 92% 48%;
-
-    --radius: 0.85rem;
   }
 }
 
@@ -48,19 +77,19 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
-    /* clip (not hidden) avoids a stray horizontal scrollbar from 3D/particle
-       transforms without breaking the sticky navbar. */
     overflow-x: clip;
   }
-  ::selection {
+  .dark ::selection {
     @apply bg-brand-400/30 text-white;
+  }
+  ::selection {
+    @apply bg-brand-400/30;
   }
 }
 
 @layer components {
-  /* Frosted glass surface used across cards/drawer/nav. */
   .glass {
-    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    @apply border border-border bg-foreground/[0.04] backdrop-blur-xl;
   }
   .text-gradient {
     @apply bg-gradient-to-r from-brand-300 via-brand-400 to-violetx-400 bg-clip-text text-transparent;
